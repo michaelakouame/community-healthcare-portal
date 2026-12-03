@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Community Healthcare Appointment and Health Camp Management Portal
 
 **Team: THE A-TEAM**
