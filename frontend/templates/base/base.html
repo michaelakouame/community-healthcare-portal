@@ -93,6 +93,7 @@
         {% endif %}
       </nav>
       <div class="sidebar-footer">
+        {% if auth_user %}
         <div class="user-card">
           <div class="user-avatar">{{ auth_user.first_name|slice:":1" }}{{ auth_user.last_name|slice:":1" }}</div>
           <div class="user-info">
@@ -100,9 +101,10 @@
             <div class="user-role">{{ auth_user.role|title }}</div>
           </div>
         </div>
-        <a href="{% url 'accounts_logout' %}" class="btn btn-outline btn-sm" style="width:100%; margin-top:10px; text-align:center; text-decoration:none; display:block; text-align:center;">
+        <a href="{% url 'accounts_logout' %}" class="btn btn-outline btn-sm" style="width:100%; margin-top:10px; text-align:center; text-decoration:none; display:block;">
           <i class="fas fa-sign-out-alt"></i> Sign Out
         </a>
+        {% endif %}
       </div>
     </aside>
 
@@ -124,6 +126,7 @@
               <span class="badge"></span>
             {% endif %}
           </div>
+          {% if auth_user %}
           <button class="profile-menu-btn" id="profileMenuBtn">
             <div class="profile-avatar">{{ auth_user.first_name|slice:":1" }}{{ auth_user.last_name|slice:":1" }}</div>
             <div class="profile-text">
@@ -134,6 +137,7 @@
           <a href="{% url 'accounts_logout' %}" class="topbar-icon-btn" id="logoutBtn" title="Sign Out">
             <i class="fas fa-sign-out-alt"></i>
           </a>
+          {% endif %}
         </div>
       </header>
 
