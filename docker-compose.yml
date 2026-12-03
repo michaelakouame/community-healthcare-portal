@@ -24,7 +24,7 @@ services:
       mongodb:
         condition: service_healthy
     ports:
-      - "8000:8000"
+      - "8080:8080"
     env_file:
       - ./backend/.env
     environment:
@@ -34,7 +34,7 @@ services:
       - ./backend:/app
       - ./frontend:/frontend
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/')"]
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/')"]
       interval: 30s
       timeout: 10s
       retries: 3

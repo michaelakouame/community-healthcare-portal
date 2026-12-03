@@ -86,7 +86,7 @@ cp backend/.env.example backend/.env
 docker compose up --build
 
 # Access the application
-# http://localhost:8000
+# http://localhost:8080
 ```
 
 ### Demo login credentials (fictitious demonstration data)
