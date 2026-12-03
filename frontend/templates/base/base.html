@@ -33,10 +33,12 @@
             <span class="nav-icon"><i class="fas fa-user-injured"></i></span>
             Patients
           </a>
+          {% if auth_user.role == 'admin' or auth_user.role == 'receptionist' %}
           <a href="{% url 'patients_register' %}" class="nav-item {% if request.resolver_match.url_name == 'patients_register' %}active{% endif %}">
             <span class="nav-icon"><i class="fas fa-user-plus"></i></span>
             Register Patient
           </a>
+          {% endif %}
         </div>
         <div class="nav-section">
           <div class="nav-section-title">Doctors</div>
@@ -44,10 +46,12 @@
             <span class="nav-icon"><i class="fas fa-user-md"></i></span>
             Doctors
           </a>
+          {% if auth_user.role == 'admin' or auth_user.role == 'receptionist' %}
           <a href="{% url 'doctors_register' %}" class="nav-item {% if request.resolver_match.url_name == 'doctors_register' %}active{% endif %}">
             <span class="nav-icon"><i class="fas fa-user-plus"></i></span>
             Register Doctor
           </a>
+          {% endif %}
         </div>
         <div class="nav-section">
           <div class="nav-section-title">Appointments</div>
@@ -66,17 +70,21 @@
             <span class="nav-icon"><i class="fas fa-campground"></i></span>
             Health Camps
           </a>
+          {% if auth_user.role == 'admin' or auth_user.role == 'receptionist' or auth_user.role == 'health_camp_coordinator' %}
           <a href="{% url 'camps_create' %}" class="nav-item {% if request.resolver_match.url_name == 'camps_create' %}active{% endif %}">
             <span class="nav-icon"><i class="fas fa-plus-circle"></i></span>
             Create Camp
           </a>
+          {% endif %}
         </div>
         <div class="nav-section">
           <div class="nav-section-title">Reports & More</div>
+          {% if auth_user.role == 'admin' or auth_user.role == 'doctor' or auth_user.role == 'receptionist' or auth_user.role == 'health_camp_coordinator' %}
           <a href="{% url 'reports_list' %}" class="nav-item {% if request.resolver_match.url_name == 'reports_list' %}active{% endif %}">
             <span class="nav-icon"><i class="fas fa-file-alt"></i></span>
             Reports
           </a>
+          {% endif %}
           <a href="{% url 'notifications_list' %}" class="nav-item {% if request.resolver_match.url_name == 'notifications_list' %}active{% endif %}">
             <span class="nav-icon"><i class="fas fa-bell"></i></span>
             Notifications

@@ -89,7 +89,7 @@ def camp_create_view(request: HttpRequest) -> HttpResponse:
     return render(request, "camps/camp_create.html", {"doctors": doctors})
 
 
-@role_required(["admin", "receptionist", "health_camp_coordinator"])
+@role_required(["admin", "doctor", "receptionist", "patient", "health_camp_coordinator"])
 @require_http_methods(["POST"])
 def camp_register_view(request: HttpRequest, camp_id: str) -> HttpResponse:
     patient_svc = PatientService()
