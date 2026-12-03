@@ -71,8 +71,7 @@ community-healthcare-portal/
 ### Run the application
 ```bash
 # Clone the repository
-git clone <repository-url>
-cd community-healthcare-portal
+git clone https://github.com/michaelakouame/community-healthcare-portal.git
 
 # Configure environment
 cp backend/.env.example backend/.env
