@@ -60,11 +60,7 @@ community-healthcare-portal/
 ├── docs/                      # Documentation
 ├── docker-compose.yml
 ├── .env.example
-├── .gitignore
-├── AGENTS.md                  # Agent skill configuration
-├── SKILLS-INVENTORY.md        # Installed agent skills inventory
-├── SKILLS-INSTALLATION-REPORT.md # Skills installation report
-└── README.md
+└── .gitignore
 ```
 
 ## Quick Start (Docker Compose)
