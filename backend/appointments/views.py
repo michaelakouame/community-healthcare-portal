@@ -176,7 +176,7 @@ def appointment_complete_view(request: HttpRequest, appointment_id: str) -> Http
     return redirect("appointments_list")
 
 
-@role_required(["admin", "doctor", "receptionist"])
+@role_required(["admin", "doctor", "receptionist", "patient", "health_camp_coordinator"])
 @require_http_methods(["GET"])
 def available_slots_view(request: HttpRequest) -> HttpResponse:
     """AJAX-friendly endpoint returning available slots for a doctor on a date."""

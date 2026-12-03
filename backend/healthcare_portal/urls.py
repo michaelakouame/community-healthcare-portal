@@ -16,9 +16,9 @@ from reports import views as reports_views
 urlpatterns = [
     # API URLs
     path("api/", include("accounts.urls")),
+    path("api/", include("appointments.urls")),
     path("api/", include("patients.urls")),
     path("api/", include("doctors.urls")),
-    path("api/", include("appointments.urls")),
     path("api/", include("camps.urls")),
     path("api/", include("dashboard.urls")),
     path("api/", include("notifications.urls")),
