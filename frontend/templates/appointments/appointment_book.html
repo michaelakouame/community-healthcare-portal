@@ -28,13 +28,21 @@
       {% csrf_token %}
       <div class="form-group">
         <label class="form-label">Patient</label>
-        <select name="patient_id" class="form-select" required id="patientSelect">
-          <option value="">Select patient</option>
-          {% if auth_user.role == 'patient' %}
-            {% with user_id=request.session.user_id %}
-            {% endwith %}
-          {% endif %}
-        </select>
+        {% if user_role == 'patient' %}
+          <select name="patient_id" class="form-select" required id="patientSelect" disabled>
+            {% for p in patients %}
+            <option value="{{ p.id }}" selected>{{ p.first_name }} {{ p.last_name }} (You)</option>
+            {% endfor %}
+          </select>
+          <input type="hidden" name="patient_id" value="{{ patients.0.id }}">
+        {% else %}
+          <select name="patient_id" class="form-select" required id="patientSelect">
+            <option value="">Select patient</option>
+            {% for p in patients %}
+            <option value="{{ p.id }}">{{ p.first_name }} {{ p.last_name }} ({{ p.patient_id }})</option>
+            {% endfor %}
+          </select>
+        {% endif %}
       </div>
       <div class="form-group">
         <label class="form-label">Doctor <span style="color:var(--color-accent-red);">*</span></label>

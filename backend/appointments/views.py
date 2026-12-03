@@ -66,10 +66,29 @@ def appointment_list_view(request: HttpRequest) -> HttpResponse:
 @require_http_methods(["GET"])
 def appointment_book_view(request: HttpRequest) -> HttpResponse:
     doctor_svc = DoctorService()
+    patient_svc = PatientService()
     doctors, _ = doctor_svc.list_doctors(limit=200)
+
+    user_role = request.session.get("user_role")
+    user_id = request.session.get("user_id")
+
+    # Build patient list based on role
+    patients = []
+    if user_role == "patient":
+        # Patient can only book for themselves
+        patient = patient_svc.repo.find_by_user_id(user_id)
+        if patient:
+            patients = [patient]
+    else:
+        # Admin/Doctor/Receptionist/Coordinator can book for any patient
+        patients, _ = patient_svc.list_patients(limit=200)
+
     return render(request, "appointments/appointment_book.html", {
         "doctors": doctors,
+        "patients": patients,
         "today": date.today().isoformat(),
+        "user_role": user_role,
+        "user_id": user_id,
     })
 
 
