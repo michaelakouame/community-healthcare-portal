@@ -463,6 +463,10 @@ a:hover {
   font-weight: 700;
   color: var(--color-text-primary);
   letter-spacing: -0.5px;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  overflow: hidden;
 }
 
 .stat-label {
