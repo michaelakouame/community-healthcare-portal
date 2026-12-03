@@ -1,0 +1,79 @@
+{% extends "base/base.html" %}
+{% block title %}Register Patient{% endblock %}
+{% block page_title %}Register Patient{% endblock %}
+{% block page_subtitle %}Add a new patient record{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <div>
+    <div class="page-title">Register Patient</div>
+    <div class="page-subtitle">Enter patient details</div>
+  </div>
+  <a href="{% url 'patients_list' %}" class="btn btn-secondary">Back to List</a>
+</div>
+
+<div class="card" style="max-width: 700px;">
+  <div class="card-body">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name <span style="color:var(--color-accent-red);">*</span></label>
+          <input type="text" name="first_name" class="form-control" required placeholder="First Name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name <span style="color:var(--color-accent-red);">*</span></label>
+          <input type="text" name="last_name" class="form-control" required placeholder="Last Name">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Date of Birth</label>
+          <input type="date" name="date_of_birth" class="form-control">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Gender</label>
+          <select name="gender" class="form-select">
+            <option value="">Select gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Blood Group</label>
+          <select name="blood_group" class="form-select">
+            <option value="">Select blood group</option>
+            <option value="A+">A+</option><option value="A-">A-</option>
+            <option value="B+">B+</option><option value="B-">B-</option>
+            <option value="AB+">AB+</option><option value="AB-">AB-</option>
+            <option value="O+">O+</option><option value="O-">O-</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone</label>
+          <input type="tel" name="phone" class="form-control" placeholder="Phone">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" name="email" class="form-control" placeholder="Email">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Address</label>
+        <textarea name="address" class="form-control" rows="2" placeholder="Address"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Medical History</label>
+        <textarea name="medical_history" class="form-control" rows="3" placeholder="Any relevant medical history"></textarea>
+        <div class="form-text">Fictitious demonstration data only.</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Emergency Contact</label>
+        <input type="text" name="emergency_contact" class="form-control" placeholder="Emergency contact name and phone">
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Register Patient</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

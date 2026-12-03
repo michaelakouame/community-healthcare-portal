@@ -1,0 +1,57 @@
+{% extends "base/base.html" %}
+{% block title %}Manage Users{% endblock %}
+{% block page_title %}Manage Users{% endblock %}
+{% block page_subtitle %}Administrate portal user accounts{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <div>
+    <div class="page-title">Manage Users</div>
+    <div class="page-subtitle">All registered portal users</div>
+  </div>
+</div>
+
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for user in users %}
+      <tr>
+        <td>{{ user.id }}</td>
+        <td>{{ user.first_name }} {{ user.last_name }}</td>
+        <td>{{ user.email }}</td>
+        <td><span class="badge-pill badge-info">{{ user.role|title }}</span></td>
+        <td>
+          {% if user.is_active %}
+            <span class="badge-pill badge-completed">Active</span>
+          {% else %}
+            <span class="badge-pill badge-cancelled">Inactive</span>
+          {% endif %}
+        </td>
+        <td>
+          {% if user.id != auth_user.id %}
+            <form method="post" action="{% url 'accounts_user_delete' user.id %}" style="display:inline;" onsubmit="return confirm('Delete this user?');">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+            </form>
+          {% else %}
+            <span class="btn btn-secondary btn-sm" style="cursor:default;">Self</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6" style="text-align:center; padding: 32px; color:var(--color-text-secondary);">No users found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

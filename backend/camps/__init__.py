@@ -1,0 +1,1 @@
+"""Health camp management app."""

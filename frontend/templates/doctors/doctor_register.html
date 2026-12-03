@@ -1,0 +1,78 @@
+{% extends "base/base.html" %}
+{% block title %}Register Doctor{% endblock %}
+{% block page_title %}Register Doctor{% endblock %}
+{% block page_subtitle %}Add a new doctor{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <div>
+    <div class="page-title">Register Doctor</div>
+    <div class="page-subtitle">Enter doctor details</div>
+  </div>
+  <a href="{% url 'doctors_list' %}" class="btn btn-secondary">Back to List</a>
+</div>
+
+<div class="card" style="max-width: 700px;">
+  <div class="card-body">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name <span style="color:var(--color-accent-red);">*</span></label>
+          <input type="text" name="first_name" class="form-control" required placeholder="First Name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name <span style="color:var(--color-accent-red);">*</span></label>
+          <input type="text" name="last_name" class="form-control" required placeholder="Last Name">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Specialization <span style="color:var(--color-accent-red);">*</span></label>
+          <select name="specialization" class="form-select" required>
+            <option value="">Select specialization</option>
+            {% for spec in specializations %}
+            <option value="{{ spec }}">{{ spec }}</option>
+            {% endfor %}
+            <option value="Cardiology">Cardiology</option>
+            <option value="Dermatology">Dermatology</option>
+            <option value="Neurology">Neurology</option>
+            <option value="Pediatrics">Pediatrics</option>
+            <option value="Orthopedics">Orthopedics</option>
+            <option value="General Medicine">General Medicine</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Qualification</label>
+          <input type="text" name="qualification" class="form-control" placeholder="e.g. MD, MBBS">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Experience (years)</label>
+          <input type="number" name="experience_years" class="form-control" placeholder="0">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Consultation Fee ($)</label>
+          <input type="number" name="consultation_fee" class="form-control" placeholder="0">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone</label>
+          <input type="tel" name="phone" class="form-control" placeholder="Phone">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" name="email" class="form-control" placeholder="Email">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Address</label>
+          <textarea name="address" class="form-control" rows="2" placeholder="Address"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label" style="display:flex; align-items:center; gap:6px;">
+            <input type="checkbox" name="available" checked style="width:auto;"> Available for appointments
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Register Doctor</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

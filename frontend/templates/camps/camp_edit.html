@@ -1,0 +1,61 @@
+{% extends "base/base.html" %}
+{% block title %}Edit Camp{% endblock %}
+{% block page_title %}Edit Health Camp{% endblock %}
+{% block page_subtitle %}{{ camp.name }}{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <div>
+    <div class="page-title">Edit Health Camp</div>
+    <div class="page-subtitle">{{ camp.camp_id }}</div>
+  </div>
+  <a href="{% url 'camps_detail' camp.id %}" class="btn btn-secondary">Back to Camp</a>
+</div>
+
+<div class="card" style="max-width: 700px;">
+  <div class="card-body">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <div class="form-group">
+        <label class="form-label">Camp Name <span style="color:var(--color-accent-red);">*</span></label>
+        <input type="text" name="name" class="form-control" required value="{{ camp.name }}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Description</label>
+        <textarea name="description" class="form-control" rows="3">{{ camp.description }}</textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Date <span style="color:var(--color-accent-red);">*</span></label>
+          <input type="date" name="date" class="form-control" required value="{{ camp.date }}">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Start Time <span style="color:var(--color-accent-red);">*</span></label>
+          <input type="time" name="start_time" class="form-control" required value="{{ camp.start_time }}">
+        </div>
+        <div class="form-group">
+          <label class="form-label">End Time <span style="color:var(--color-accent-red);">*</span></label>
+          <input type="time" name="end_time" class="form-control" required value="{{ camp.end_time }}">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Location <span style="color:var(--color-accent-red);">*</span></label>
+        <input type="text" name="location" class="form-control" required value="{{ camp.location }}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Capacity</label>
+        <input type="number" name="capacity" class="form-control" value="{{ camp.capacity }}" min="1">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Assign Doctors</label>
+        <select name="doctors" class="form-select" multiple style="height: 120px;">
+          {% for d in doctors %}
+          <option value="{{ d.id }}" {% if d.id in camp.doctors %}selected{% endif %}>Dr. {{ d.first_name }} {{ d.last_name }} - {{ d.specialization }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Update Health Camp</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

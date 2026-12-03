@@ -1,0 +1,101 @@
+{% extends "base/base.html" %}
+{% block title %}Camp Detail{% endblock %}
+{% block page_title %}Health Camp{% endblock %}
+{% block page_subtitle %}{{ camp.name }}{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <div>
+    <div class="page-title">Health Camp Detail</div>
+    <div class="page-subtitle">{{ camp.camp_id }}</div>
+  </div>
+  <a href="{% url 'camps_list' %}" class="btn btn-secondary">Back to List</a>
+  {% if auth_user.role == 'patient' %}
+  <form method="post" action="{% url 'camps_register' camp.id %}" style="display:inline;" onsubmit="return confirm('Register for this health camp?');">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-primary">Register for Camp</button>
+  </form>
+  {% elif auth_user.role == 'admin' or auth_user.role == 'receptionist' or auth_user.role == 'health_camp_coordinator' %}
+  <a href="{% url 'camps_edit' camp.id %}" class="btn btn-primary">Edit Camp</a>
+  <form method="post" action="{% url 'camps_delete' camp.id %}" style="display:inline;" onsubmit="return confirm('Delete this camp?');" style="margin-left:8px;">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Delete</button>
+  </form>
+  {% endif %}
+</div>
+
+<div style="display:flex; gap: 24px;">
+  <div style="flex: 2;">
+    <div class="card">
+      <div class="card-body">
+        <div style="display:flex; align-items:center; gap: 16px; margin-bottom: 20px;">
+          <div class="user-avatar" style="width:56px; height:56px; font-size:20px; background:var(--color-success-bg); color:var(--color-success-text);">C</div>
+          <div>
+            <div style="font-size:20px; font-weight:700; color:var(--color-text-primary);">{{ camp.name }}</div>
+            <div style="font-size:13px; color:var(--color-text-secondary);">Camp ID: {{ camp.camp_id }} &bull; Coordinator: {{ camp.coordinator_id }}</div>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+          <div><div class="stat-label">Date</div><div class="stat-value">{{ camp.date }}</div></div>
+          <div><div class="stat-label">Time</div><div class="stat-value">{{ camp.start_time }} - {{ camp.end_time }}</div></div>
+          <div><div class="stat-label">Location</div><div class="stat-value">{{ camp.location }}</div></div>
+          <div><div class="stat-label">Capacity</div><div class="stat-value">{{ camp.capacity }}</div></div>
+          <div><div class="stat-label">Registered</div><div class="stat-value">{{ camp.registered_count }}</div></div>
+          <div><div class="stat-label">Status</div><div class="stat-value"><span class="badge-pill badge-{{ camp.status }}">{{ camp.status|title }}</span></div></div>
+        </div>
+        <div style="margin-top: 20px; border-top: 1px solid var(--color-border-light); padding-top: 16px;">
+          <div class="form-label">Description</div>
+          <div style="color:var(--color-text-secondary); white-space:pre-wrap;">{{ camp.description|default:"No description provided" }}</div>
+        </div>
+        {% if camp.doctors %}
+        <div style="margin-top: 16px; border-top: 1px solid var(--color-border-light); padding-top: 16px;">
+          <div class="form-label">Assigned Doctors</div>
+          <div style="color:var(--color-text-secondary);">{{ camp.doctors|join:", " }}</div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <div style="flex: 1;">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Registrations ({{ registrations|length }})</div>
+      </div>
+      <div class="card-body">
+        {% if registrations %}
+        <table style="width:100%; font-size:12px;">
+          <thead><tr><th>Patient</th><th>Registered</th><th>Attended</th></tr></thead>
+          <tbody>
+            {% for reg in registrations %}
+            <tr>
+              <td>{{ reg.patient_name }}</td>
+              <td>{{ reg.created_at|date:"M d, Y" }}</td>
+              <td>
+                {% if auth_user.role == 'admin' or auth_user.role == 'receptionist' or auth_user.role == 'health_camp_coordinator' %}
+                <form method="post" action="{% url 'camps_mark_attendance' reg.id %}" style="display:inline;">
+                  {% csrf_token %}
+                  <input type="hidden" name="camp_id" value="{{ camp.id }}">
+                  <label style="display:flex; align-items:center; gap:6px; cursor:pointer; margin:0;">
+                    <input type="checkbox" name="attended" {% if reg.attended %}checked{% endif %} onchange="this.form.submit()">
+                    {% if reg.attended %}Yes{% else %}No{% endif %}
+                  </label>
+                </form>
+                {% else %}
+                <span class="badge-pill badge-{{ reg.attended|yesno:'completed,cancelled' }}">{{ reg.attended|yesno:"Yes,No" }}</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state" style="padding:20px;">
+          <div class="empty-state-icon"><i class="fas fa-user-times"></i></div>
+          <div class="empty-state-title">No registrations yet</div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

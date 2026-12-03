@@ -1,0 +1,44 @@
+{% extends "base/base.html" %}
+{% block title %}Login{% endblock %}
+{% block page_title %}Sign In{% endblock %}
+{% block page_subtitle %}Access your healthcare portal account{% endblock %}
+{% block extra_css %}
+<style>
+  .auth-card { max-width: 400px; margin: 40px auto; background: var(--color-bg); border:1px solid var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); padding: 32px; }
+  .auth-header { text-align: center; margin-bottom: 24px; }
+  .auth-header .brand-icon { width: 44px; height: 44px; background: linear-gradient(135deg, var(--color-primary), var(--color-accent-blue)); border-radius: 10px; display:inline-flex; align-items:center; justify-content:center; color:white; font-weight:800; font-size:20px; margin-bottom: 12px; }
+  .auth-header h1 { font-size: 24px; font-weight: 700; color: var(--color-text-primary); margin-bottom: 6px; letter-spacing: -0.5px; }
+  .auth-header p { font-size: 14px; color: var(--color-text-secondary); }
+  .form-footer { text-align: center; margin-top: 20px; font-size: 13px; color: var(--color-text-secondary); }
+  .form-footer a { color: var(--color-primary); font-weight: 600; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+  <div class="auth-header">
+    <div class="brand-icon">H</div>
+    <h1>Sign In</h1>
+    <p>Welcome back to the Community Healthcare Portal</p>
+  </div>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="form-group">
+      <label class="form-label">Email Address</label>
+      {{ form.email }}
+      {% if form.email.errors %}<div class="form-text" style="color:var(--color-accent-red);">{{ form.email.errors.0 }}</div>{% endif %}
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      {{ form.password }}
+      {% if form.password.errors %}<div class="form-text" style="color:var(--color-accent-red);">{{ form.password.errors.0 }}</div>{% endif %}
+      <input type="hidden" name="next" value="{{ form.next.value }}">
+    </div>
+    <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+  </form>
+  <div class="form-footer">
+    Don't have an account? <a href="{% url 'accounts_register' %}">Register</a>
+  </div>
+</div>
+{% endblock %}

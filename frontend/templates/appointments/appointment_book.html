@@ -1,0 +1,119 @@
+{% extends "base/base.html" %}
+{% block title %}Book Appointment{% endblock %}
+{% block page_title %}Book Appointment{% endblock %}
+{% block page_subtitle %}Schedule a new appointment{% endblock %}
+{% block extra_css %}
+<style>
+  .slot-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 8px; margin-top: 12px; }
+  .slot-btn { padding: 8px 4px; font-size: 12px; border: 1px solid var(--color-border); border-radius: 6px; background: var(--color-bg); cursor: pointer; text-align: center; }
+  .slot-btn:hover { border-color: var(--color-primary); color: var(--color-primary); }
+  .slot-btn.selected { background: var(--color-primary); color: white; border-color: var(--color-primary); }
+  .slot-btn.taken { background: var(--color-bg-tertiary); color: var(--color-text-tertiary); cursor: not-allowed; border-color: var(--color-border-light); }
+  .book-card { max-width: 700px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <div>
+    <div class="page-title">Book Appointment</div>
+    <div class="page-subtitle">Schedule an appointment with a doctor</div>
+  </div>
+  <a href="{% url 'appointments_list' %}" class="btn btn-secondary">Back to Appointments</a>
+</div>
+
+<div class="card book-card">
+  <div class="card-body">
+    <form id="bookingForm" novalidate>
+      {% csrf_token %}
+      <div class="form-group">
+        <label class="form-label">Patient</label>
+        <select name="patient_id" class="form-select" required id="patientSelect">
+          <option value="">Select patient</option>
+          {% if auth_user.role == 'patient' %}
+            {% with user_id=request.session.user_id %}
+            {% endwith %}
+          {% endif %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Doctor <span style="color:var(--color-accent-red);">*</span></label>
+        <select name="doctor_id" class="form-select" required id="doctorSelect">
+          <option value="">Select doctor</option>
+          {% for d in doctors %}
+          <option value="{{ d.id }}">Dr. {{ d.first_name }} {{ d.last_name }} - {{ d.specialization }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Date <span style="color:var(--color-accent-red);">*</span></label>
+        <input type="date" name="appointment_date" class="form-control" required id="appointmentDate" min="{{ today }}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Available Time Slots <span style="color:var(--color-accent-red);">*</span></label>
+        <div id="slotsContainer" class="slot-grid"></div>
+        <input type="hidden" name="appointment_time" id="selectedTime">
+        <div class="form-text" id="slotError" style="color:var(--color-accent-red); display:none;">Please select a time slot.</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Reason for Visit</label>
+        <textarea name="reason" class="form-control" rows="2" placeholder="Reason for appointment"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Book Appointment</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  const doctorSelect = document.getElementById('doctorSelect');
+  const dateInput = document.getElementById('appointmentDate');
+  const slotsContainer = document.getElementById('slotsContainer');
+  const selectedTimeInput = document.getElementById('selectedTime');
+  const slotError = document.getElementById('slotError');
+  const submitBtn = document.getElementById('submitBtn');
+
+  let selectedSlot = null;
+
+  function loadSlots() {
+    const doctorId = doctorSelect.value;
+    const date = dateInput.value;
+    if (!doctorId || !date) {
+      slotsContainer.innerHTML = '';
+      selectedSlot = null;
+      selectedTimeInput.value = '';
+      slotError.style.display = 'none';
+      return;
+    }
+    fetch(`{% url 'appointments_available_slots' %}?doctor_id=${doctorId}&date=${date}`)
+      .then(r => r.json())
+      .then(data => {
+        slotsContainer.innerHTML = '';
+        slotError.style.display = 'none';
+        data.slots.forEach(slot => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'slot-btn';
+          btn.textContent = slot;
+          btn.onclick = () => {
+            document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            selectedSlot = slot;
+            selectedTimeInput.value = slot;
+            slotError.style.display = 'none';
+          };
+          slotsContainer.appendChild(btn);
+        });
+      });
+  }
+
+  doctorSelect.addEventListener('change', loadSlots);
+  dateInput.addEventListener('change', loadSlots);
+
+  document.getElementById('bookingForm').addEventListener('submit', function(e) {
+    if (!selectedSlot) {
+      e.preventDefault();
+      slotError.style.display = 'block';
+    }
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base/base.html" %}
+{% block title %}Profile{% endblock %}
+{% block page_title %}My Profile{% endblock %}
+{% block page_subtitle %}Manage your account information{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <div>
+    <div class="page-title">My Profile</div>
+    <div class="page-subtitle">Your account details</div>
+  </div>
+  <a href="{% url 'accounts_profile_edit' %}" class="btn btn-primary">Edit Profile</a>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <div style="display:flex; align-items:center; gap: 16px; margin-bottom: 24px;">
+      <div class="user-avatar" style="width:64px; height:64px; font-size:24px;">{{ user.first_name|slice:":1" }}{{ user.last_name|slice:":1" }}</div>
+      <div>
+        <div style="font-size:20px; font-weight:700; color:var(--color-text-primary);">{{ user.first_name }} {{ user.last_name }}</div>
+        <div style="font-size:13px; color:var(--color-text-secondary);">{{ user.role|title }} &bull; {{ user.email }}</div>
+        {% if user.phone %}<div style="font-size:13px; color:var(--color-text-secondary);"><i class="fas fa-phone"></i> {{ user.phone }}</div>{% endif %}
+      </div>
+    </div>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; border-top: 1px solid var(--color-border-light); padding-top: 20px;">
+      <div><div class="stat-label">Member ID</div><div class="stat-value">{{ user.id }}</div></div>
+      <div><div class="stat-label">Role</div><div class="stat-value" style="font-size:16px;">{{ user.role|title }}</div></div>
+      <div><div class="stat-label">Status</div><div class="stat-value" style="font-size:16px; color:var(--color-accent-green);"><span class="badge-pill badge-completed">Active</span></div></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

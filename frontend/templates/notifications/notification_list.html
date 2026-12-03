@@ -1,0 +1,71 @@
+{% extends "base/base.html" %}
+{% block title %}Notifications{% endblock %}
+{% block page_title %}Notifications{% endblock %}
+{% block page_subtitle %}Your notification history{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <div>
+    <div class="page-title">Notifications</div>
+    <div class="page-subtitle">{{ total }} notification{{ total|pluralize }}</div>
+  </div>
+  {% if unread > 0 %}
+  <form method="post" action="{% url 'notifications_mark_all_read' %}" style="display:inline;" onsubmit="return confirm('Mark all notifications as read?');">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-primary">Mark All as Read</button>
+  </form>
+  {% endif %}
+</div>
+
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Message</th>
+        <th>Type</th>
+        <th>Status</th>
+        <th>Date</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for n in notifications %}
+      <tr>
+        <td><span class="font-bold">{{ n.notification_id }}</span></td>
+        <td>{{ n.title }}</td>
+        <td>{{ n.message }}</td>
+        <td><span class="badge-pill badge-info">{{ n.type|title }}</span></td>
+        <td>
+          {% if n.is_read %}
+            <span class="badge-pill badge-completed">Read</span>
+          {% else %}
+            <span class="badge-pill badge-pending">Unread</span>
+          {% endif %}
+        </td>
+        <td>{{ n.created_at|date:"M d, Y h:i A" }}</td>
+        <td>
+          {% if not n.is_read %}
+          <form method="post" action="{% url 'notifications_mark_read' n.id %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-secondary btn-sm">Mark Read</button>
+          </form>
+          {% else %}
+          <span class="btn btn-secondary btn-sm" style="cursor:default;">Read</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="7" style="text-align:center; padding: 32px; color:var(--color-text-secondary);">No notifications.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="pagination">
+  {% if page > 1 %}<a href="?page={{ page|add:-1 }}">&laquo; Prev</a>{% endif %}
+  <span class="current">Page {{ page }} of {{ total_pages }}</span>
+  {% if page < total_pages %}<a href="?page={{ page|add:1 }}">Next &raquo;</a>{% endif %}
+</div>
+{% endblock %}

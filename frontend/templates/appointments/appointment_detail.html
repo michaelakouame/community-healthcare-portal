@@ -1,0 +1,43 @@
+{% extends "base/base.html" %}
+{% block title %}Appointment Detail{% endblock %}
+{% block page_title %}Appointment Detail{% endblock %}
+{% block page_subtitle %}{{ appointment.appointment_id }}{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <div>
+    <div class="page-title">Appointment Detail</div>
+    <div class="page-subtitle">{{ appointment.appointment_id }}</div>
+  </div>
+  <a href="{% url 'appointments_list' %}" class="btn btn-secondary">Back to List</a>
+</div>
+
+<div class="card" style="max-width: 600px;">
+  <div class="card-body">
+    <div style="display:flex; align-items:center; gap: 16px; margin-bottom: 24px;">
+      <div class="user-avatar" style="width:48px; height:48px; font-size:18px; background:var(--color-info-bg); color:var(--color-primary);">A</div>
+      <div>
+        <div style="font-size:20px; font-weight:700; color:var(--color-text-primary);">{{ appointment.appointment_id }}</div>
+        <div style="font-size:13px; color:var(--color-text-secondary);">Patient: {{ appointment.patient_id }} &bull; Doctor: {{ appointment.doctor_id }}</div>
+      </div>
+    </div>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 20px;">
+      <div><div class="stat-label">Date</div><div class="stat-value">{{ appointment.appointment_date }}</div></div>
+      <div><div class="stat-label">Time</div><div class="stat-value">{{ appointment.appointment_time }}</div></div>
+      <div><div class="stat-label">Status</div><div class="stat-value"><span class="badge-pill badge-{{ appointment.status }}">{{ appointment.status|title }}</span></div></div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Reason</label>
+      <div style="color:var(--color-text-secondary); white-space:pre-wrap;">{{ appointment.reason|default:"Not specified" }}</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Notes</label>
+      <div style="color:var(--color-text-secondary); white-space:pre-wrap;">{{ appointment.notes|default:"No notes" }}</div>
+    </div>
+    <div style="margin-top: 20px; border-top: 1px solid var(--color-border-light); padding-top: 16px;">
+      <div class="form-label">Created</div>
+      <div style="color:var(--color-text-secondary);">{{ appointment.created_at|date:"M d, Y h:i A" }}</div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "base/base.html" %}
+{% block title %}Register{% endblock %}
+{% block page_title %}Create Account{% endblock %}
+{% block page_subtitle %}Join the Community Healthcare Portal{% endblock %}
+{% block extra_css %}
+<style>
+  .auth-card { max-width: 440px; margin: 24px auto; background: var(--color-bg); border:1px solid var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); padding: 32px; }
+  .auth-header { text-align: center; margin-bottom: 24px; }
+  .auth-header .brand-icon { width: 44px; height: 44px; background: linear-gradient(135deg, var(--color-primary), var(--color-accent-blue)); border-radius: 10px; display:inline-flex; align-items:center; justify-content:center; color:white; font-weight:800; font-size:20px; margin-bottom: 12px; }
+  .auth-header h1 { font-size: 24px; font-weight: 700; color: var(--color-text-primary); margin-bottom: 6px; letter-spacing: -0.5px; }
+  .auth-header p { font-size: 14px; color: var(--color-text-secondary); }
+  .form-footer { text-align: center; margin-top: 20px; font-size: 13px; color: var(--color-text-secondary); }
+  .form-footer a { color: var(--color-primary); font-weight: 600; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+  <div class="auth-header">
+    <div class="brand-icon">H</div>
+    <h1>Create Account</h1>
+    <p>Join the Community Healthcare Portal</p>
+  </div>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Username</label>
+        {{ form.username }}
+        {% if form.username.errors %}<div class="form-text" style="color:var(--color-accent-red);">{{ form.username.errors.0 }}</div>{% endif %}
+      </div>
+      <div class="form-group">
+        <label class="form-label">Role</label>
+        {{ form.role }}
+        {% if form.role.errors %}<div class="form-text" style="color:var(--color-accent-red);">{{ form.role.errors.0 }}</div>{% endif %}
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">First Name</label>
+        {{ form.first_name }}
+        {% if form.first_name.errors %}<div class="form-text" style="color:var(--color-accent-red);">{{ form.first_name.errors.0 }}</div>{% endif %}
+      </div>
+      <div class="form-group">
+        <label class="form-label">Last Name</label>
+        {{ form.last_name }}
+        {% if form.last_name.errors %}<div class="form-text" style="color:var(--color-accent-red);">{{ form.last_name.errors.0 }}</div>{% endif %}
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email Address</label>
+      {{ form.email }}
+      {% if form.email.errors %}<div class="form-text" style="color:var(--color-accent-red);">{{ form.email.errors.0 }}</div>{% endif %}
+    </div>
+    <div class="form-group">
+      <label class="form-label">Phone (optional)</label>
+      {{ form.phone }}
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        {{ form.password1 }}
+        {% if form.password1.errors %}<div class="form-text" style="color:var(--color-accent-red);">{{ form.password1.errors.0 }}</div>{% endif %}
+      </div>
+      <div class="form-group">
+        <label class="form-label">Confirm Password</label>
+        {{ form.password2 }}
+        {% if form.password2.errors %}<div class="form-text" style="color:var(--color-accent-red);">{{ form.password2.errors.0 }}</div>{% endif %}
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+  </form>
+  <div class="form-footer">
+    Already have an account? <a href="{% url 'accounts_login' %}">Sign In</a>
+  </div>
+</div>
+{% endblock %}

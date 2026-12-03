@@ -1,0 +1,73 @@
+{% extends "base/base.html" %}
+{% load custom_filters %}
+{% block title %}Doctor Detail{% endblock %}
+{% block page_title %}Doctor Profile{% endblock %}
+{% block page_subtitle %}{{ doctor.first_name }} {{ doctor.last_name }}{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <div>
+    <div class="page-title">Doctor Profile</div>
+    <div class="page-subtitle">{{ doctor.doctor_id }}</div>
+  </div>
+  <a href="{% url 'doctors_list' %}" class="btn btn-secondary">Back to List</a>
+</div>
+
+<div style="display:flex; gap: 24px;">
+  <div style="flex: 2;">
+    <div class="card">
+      <div class="card-body">
+        <div style="display:flex; align-items:center; gap: 16px; margin-bottom: 20px;">
+          <div class="user-avatar" style="width:56px; height:56px; font-size:20px;">{{ doctor.first_name|slice:":1" }}{{ doctor.last_name|slice:":1" }}</div>
+          <div>
+            <div style="font-size:20px; font-weight:700; color:var(--color-text-primary);">Dr. {{ doctor.first_name }} {{ doctor.last_name }}</div>
+            <div style="font-size:13px; color:var(--color-text-secondary);">Doctor ID: {{ doctor.doctor_id }}</div>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+          <div><div class="stat-label">Specialization</div><div class="stat-value">{{ doctor.specialization }}</div></div>
+          <div><div class="stat-label">Qualification</div><div class="stat-value">{{ doctor.qualification }}</div></div>
+          <div><div class="stat-label">Experience</div><div class="stat-value">{{ doctor.experience_years }} years</div></div>
+          <div><div class="stat-label">Consultation Fee</div><div class="stat-value">${{ doctor.consultation_fee }}</div></div>
+          <div><div class="stat-label">Phone</div><div class="stat-value">{{ doctor.phone }}</div></div>
+          <div><div class="stat-label">Email</div><div class="stat-value">{{ doctor.email }}</div></div>
+        </div>
+        <div style="margin-top: 20px; border-top: 1px solid var(--color-border-light); padding-top: 16px;">
+          <div class="form-label">Availability</div>
+          <div style="color:var(--color-text-secondary);">{{ doctor.available|yesno:"Available,Not Available" }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="flex: 1;">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Weekly Schedule</div>
+      </div>
+      <div class="card-body">
+        {% if schedule %}
+          <table style="width:100%; font-size:13px;">
+            <thead>
+              <tr><th>Day</th><th>Hours</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              {% for s in schedule %}
+              <tr>
+                <td>{{ s.day_of_week|day_name }}</td>
+                <td>{{ s.start_time }} - {{ s.end_time }}</td>
+                <td><span class="badge-pill {% if s.is_available %}badge-completed{% else %}badge-cancelled{% endif %}">{{ s.is_available|yesno:"Available,Unavailable" }}</span></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% else %}
+          <div class="empty-state" style="padding:20px;">
+            <div class="empty-state-icon"><i class="fas fa-calendar-times"></i></div>
+            <div class="empty-state-title">No schedule set</div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

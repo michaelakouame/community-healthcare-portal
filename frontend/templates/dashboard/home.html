@@ -1,0 +1,109 @@
+{% extends "base/base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block page_subtitle %}Overview of your healthcare portal activity{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <div>
+    <div class="page-title">Dashboard</div>
+    <div class="page-subtitle">Welcome back, {{ auth_user.first_name }}</div>
+  </div>
+</div>
+
+<!-- Stat cards -->
+<div class="row" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px;">
+  <div class="stat-card">
+    <div class="stat-row">
+      <div>
+        <div class="stat-value">{{ stats.total_patients }}</div>
+        <div class="stat-label">Total Patients</div>
+      </div>
+      <div class="stat-icon primary"><i class="fas fa-user-injured"></i></div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-row">
+      <div>
+        <div class="stat-value">{{ stats.total_doctors }}</div>
+        <div class="stat-label">Total Doctors</div>
+      </div>
+      <div class="stat-icon green"><i class="fas fa-user-md"></i></div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-row">
+      <div>
+        <div class="stat-value">{{ stats.total_appointments }}</div>
+        <div class="stat-label">Total Appointments</div>
+      </div>
+      <div class="stat-icon blue"><i class="fas fa-calendar-check"></i></div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-row">
+      <div>
+        <div class="stat-value">{{ stats.total_health_camps }}</div>
+        <div class="stat-label">Health Camps</div>
+      </div>
+      <div class="stat-icon orange"><i class="fas fa-campground"></i></div>
+    </div>
+  </div>
+</div>
+
+<div class="row" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px;">
+  <!-- Appointments by status -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Appointments by Status</div>
+    </div>
+    <div class="card-body" style="display:grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+      <div>
+        <div class="stat-value" style="font-size:20px;">{{ appointment_stats.pending }}</div>
+        <div class="stat-label">Pending</div>
+      </div>
+      <div>
+        <div class="stat-value" style="font-size:20px;">{{ appointment_stats.confirmed }}</div>
+        <div class="stat-label">Confirmed</div>
+      </div>
+      <div>
+        <div class="stat-value" style="font-size:20px;">{{ appointment_stats.completed }}</div>
+        <div class="stat-label">Completed</div>
+      </div>
+      <div>
+        <div class="stat-value" style="font-size:20px;">{{ appointment_stats.cancelled }}</div>
+        <div class="stat-label">Cancelled</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent activities -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Recent Activities</div>
+    </div>
+    <div class="card-body">
+      {% if activities %}
+        <div style="display:flex; flex-direction:column; gap: 12px;">
+          {% for activity in activities %}
+          <div style="display:flex; gap: 12px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--color-border-light);">
+            <div style="width:32px; height:32px; border-radius:50%; background:var(--color-info-bg); color:var(--color-primary); display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0;">
+              <i class="fas fa-calendar-plus"></i>
+            </div>
+            <div>
+              <div style="font-size:13px; font-weight:600; color:var(--color-text-primary);">{{ activity.title }}</div>
+              <div style="font-size:12px; color:var(--color-text-secondary);">{{ activity.description }}</div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="empty-state" style="padding:24px;">
+          <div class="empty-state-icon"><i class="fas fa-inbox"></i></div>
+          <div class="empty-state-title">No recent activities</div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

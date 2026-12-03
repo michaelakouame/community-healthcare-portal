@@ -1,0 +1,28 @@
+{% extends "base/base.html" %}
+{% block title %}Reports{% endblock %}
+{% block page_title %}Reports{% endblock %}
+{% block page_subtitle %}Export data as PDF or CSV{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <div>
+    <div class="page-title">Reports</div>
+    <div class="page-subtitle">Generate and export reports</div>
+  </div>
+</div>
+
+<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+  {% for key, config in report_types.items %}
+  <div class="card">
+    <div class="card-body">
+      <div class="card-title">{{ config.title }}</div>
+      <div class="form-text" style="margin-top: 8px;">Export {{ key }} data as PDF or CSV.</div>
+      <div class="mt-4" style="display:flex; gap: 8px;">
+        <a href="{% url 'reports_export' key %}?format=csv" class="btn btn-secondary btn-block">Export CSV</a>
+        <a href="{% url 'reports_export' key %}?format=pdf" class="btn btn-primary btn-block">Export PDF</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

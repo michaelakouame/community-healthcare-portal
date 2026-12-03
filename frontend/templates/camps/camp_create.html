@@ -1,0 +1,62 @@
+{% extends "base/base.html" %}
+{% block title %}Create Health Camp{% endblock %}
+{% block page_title %}Create Health Camp{% endblock %}
+{% block page_subtitle %}Schedule a new community health camp{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <div>
+    <div class="page-title">Create Health Camp</div>
+    <div class="page-subtitle">Set up a new health camp</div>
+  </div>
+  <a href="{% url 'camps_list' %}" class="btn btn-secondary">Back to List</a>
+</div>
+
+<div class="card" style="max-width: 700px;">
+  <div class="card-body">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <div class="form-group">
+        <label class="form-label">Camp Name <span style="color:var(--color-accent-red);">*</span></label>
+        <input type="text" name="name" class="form-control" required placeholder="e.g. Free Diabetes Screening Camp">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Description</label>
+        <textarea name="description" class="form-control" rows="3" placeholder="Describe the health camp"></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Date <span style="color:var(--color-accent-red);">*</span></label>
+          <input type="date" name="date" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Start Time <span style="color:var(--color-accent-red);">*</span></label>
+          <input type="time" name="start_time" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">End Time <span style="color:var(--color-accent-red);">*</span></label>
+          <input type="time" name="end_time" class="form-control" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Location <span style="color:var(--color-accent-red);">*</span></label>
+        <input type="text" name="location" class="form-control" required placeholder="Camp location">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Capacity</label>
+        <input type="number" name="capacity" class="form-control" value="50" min="1">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Assign Doctors</label>
+        <select name="doctors" class="form-select" multiple style="height: 120px;">
+          {% for d in doctors %}
+          <option value="{{ d.id }}">Dr. {{ d.first_name }} {{ d.last_name }} - {{ d.specialization }}</option>
+          {% endfor %}
+        </select>
+        <div class="form-text">Hold Ctrl (or Cmd) to select multiple doctors.</div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Create Health Camp</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
