@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Community Healthcare Appointment and Health Camp Management Portal
 
 **Team: THE A-TEAM**
@@ -150,3 +151,4 @@ MIT
 
 ## Disclaimer
 This is an academic project demonstration. All patient data, doctor data, and credentials are fictitious and created solely for demonstration purposes.
+=======
