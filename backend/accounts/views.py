@@ -63,6 +63,8 @@ def login_view(request: HttpRequest) -> HttpResponse:
             request.session["user_name"] = AuthService.full_name(user)
             messages.success(request, f"Welcome back, {request.session['user_name']}!")
             next_url = request.POST.get("next") or request.GET.get("next") or "home"
+            if not next_url or not next_url.startswith("/") or next_url.startswith("//"):
+                next_url = "home"
             return redirect(next_url)
         messages.error(request, message)
     return render(request, "accounts/login.html", {"form": form})

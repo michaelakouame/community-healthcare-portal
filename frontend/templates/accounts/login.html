@@ -33,7 +33,7 @@
       <label class="form-label">Password</label>
       {{ form.password }}
       {% if form.password.errors %}<div class="form-text" style="color:var(--color-accent-red);">{{ form.password.errors.0 }}</div>{% endif %}
-      <input type="hidden" name="next" value="{{ form.next.value }}">
+      <input type="hidden" name="next" value="{{ form.next.value|default:'' }}">
     </div>
     <button type="submit" class="btn btn-primary btn-block">Sign In</button>
   </form>
