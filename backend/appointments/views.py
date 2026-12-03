@@ -184,7 +184,25 @@ def available_slots_view(request: HttpRequest) -> HttpResponse:
     doctor_id = request.GET.get("doctor_id", "")
     date_str = request.GET.get("date", "")
     if not doctor_id or not date_str:
-        return JsonResponse({"slots": []})
+        return JsonResponse({"slots": [], "has_schedule": False, "message": "Doctor ID and date are required."})
     doctor_svc = DoctorService()
-    slots = doctor_svc.get_available_slots(doctor_id, date_str)
-    return JsonResponse({"slots": slots})
+    try:
+        from datetime import datetime
+        date_obj = datetime.strptime(date_str, "%Y-%m-%d")
+        day_of_week = date_obj.weekday()
+    except ValueError:
+        return JsonResponse({"slots": [], "has_schedule": False, "message": "Invalid date format."})
+    all_schedule = doctor_svc.schedule_repo.get_schedule(doctor_id)
+    day_schedule = [s for s in all_schedule if s.get("day_of_week") == day_of_week and s.get("is_available")]
+    if not day_schedule:
+        return JsonResponse({
+            "slots": [],
+            "has_schedule": False,
+            "message": "This doctor has not published availability for this day.",
+        })
+    slots = doctor_svc.schedule_repo.get_available_slots(doctor_id, date_str)
+    return JsonResponse({
+        "slots": slots,
+        "has_schedule": True,
+        "message": "" if slots else "All time slots are already booked for this day.",
+    })

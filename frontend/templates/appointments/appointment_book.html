@@ -61,6 +61,7 @@
         <label class="form-label">Available Time Slots <span style="color:var(--color-accent-red);">*</span></label>
         <div id="slotsContainer" class="slot-grid"></div>
         <input type="hidden" name="appointment_time" id="selectedTime">
+        <div class="form-text" id="slotMessage" style="display:none;"></div>
         <div class="form-text" id="slotError" style="color:var(--color-accent-red); display:none;">Please select a time slot.</div>
       </div>
       <div class="form-group">
@@ -97,6 +98,24 @@
       .then(data => {
         slotsContainer.innerHTML = '';
         slotError.style.display = 'none';
+        const slotMessage = document.getElementById('slotMessage');
+        if (!data.has_schedule) {
+          slotMessage.textContent = data.message || 'This doctor has not published availability for this day.';
+          slotMessage.style.color = 'var(--color-accent-red)';
+          slotMessage.style.display = 'block';
+          selectedSlot = null;
+          selectedTimeInput.value = '';
+          return;
+        }
+        if (!data.slots || data.slots.length === 0) {
+          slotMessage.textContent = data.message || 'All time slots are already booked for this day.';
+          slotMessage.style.color = 'var(--color-accent-red)';
+          slotMessage.style.display = 'block';
+          selectedSlot = null;
+          selectedTimeInput.value = '';
+          return;
+        }
+        slotMessage.style.display = 'none';
         data.slots.forEach(slot => {
           const btn = document.createElement('button');
           btn.type = 'button';

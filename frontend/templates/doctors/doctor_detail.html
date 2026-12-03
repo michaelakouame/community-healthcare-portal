@@ -11,6 +11,9 @@
     <div class="page-subtitle">{{ doctor.doctor_id }}</div>
   </div>
   <a href="{% url 'doctors_list' %}" class="btn btn-secondary">Back to List</a>
+  {% if auth_user.role == 'doctor' or auth_user.role == 'admin' or auth_user.role == 'receptionist' %}
+  <a href="{% url 'doctors_schedule' doctor.id %}" class="btn btn-primary">Set Availability</a>
+  {% endif %}
 </div>
 
 <div style="display:flex; gap: 24px;">
