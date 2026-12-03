@@ -3,7 +3,8 @@ Generate the complete premium academic project report (.docx).
 All 36 chapters, screenshots, tables, headers/footers, page numbers.
 """
 
-import os, django
+import os, sys, django
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from docx import Document
 from docx.shared import Pt, Inches, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -277,7 +278,8 @@ add_body(doc, "Key features include appointment booking with double-booking prev
               "is containerized using Docker and Docker Compose for reliable local deployment. "
               "The system was validated through 21 passing test cases covering authentication, "
               "authorization, patient/doctor registration, appointment booking and conflict "
-              "prevention, health camp registration, dashboard statistics, and API validation.",
+              "prevention, health camp registration, dashboard statistics, and API validation. "
+              "All known defects identified during final QA have been resolved.",
          11, DARK, 0, WD_ALIGN_PARAGRAPH.JUSTIFY)
 
 doc.add_page_break()
@@ -546,7 +548,8 @@ add_body(doc, "The application is containerized with Docker and orchestrated via
               "The backend Dockerfile uses Python 3.13 slim, installs dependencies, and runs as "
               "a non-root user. docker-compose.yml defines two services: Django (backend) and "
               "MongoDB, with health checks, named volume for MongoDB persistence, and an internal "
-              "network. The application starts with `docker compose up --build`.",
+              "network. The application starts with `docker compose up --build` and is accessible "
+              "at http://localhost:8080.",
          11, DARK, 0, WD_ALIGN_PARAGRAPH.JUSTIFY)
 
 chapter(doc, 22, "Testing and Results")
@@ -564,9 +567,13 @@ add_table(doc, ["Test Area", "Test Cases", "Status"], [
     ("Dashboard Statistics", "Dashboard loads with real statistics", "Pass"),
     ("API Validation", "CSV and PDF report export", "Pass"),
 ], col_widths=[1.9, 3.2, 1.4])
-add_body(doc, "Test results were captured during execution. No critical defects were found. "
-              "Known limitation: tests use a separate test database (healthcare_portal_test) to "
-              "avoid polluting seed data.", 10, GRAY, 0, WD_ALIGN_PARAGRAPH.JUSTIFY, italic=True)
+add_body(doc, "Test results were captured during execution. All 21 test cases passed (100%). "
+              "Known defects identified during final QA—including malformed template block tags, "
+              "namespaced URL redirects, camp detail 500 errors, missing bcrypt dependency, "
+              "missing frontend volume mount, port binding conflicts, conditional Sign Out "
+              "visibility, patient selection in appointment booking, doctor availability "
+              "messaging, and permission restrictions—were all resolved.",
+              10, GRAY, 0, WD_ALIGN_PARAGRAPH.JUSTIFY, italic=True)
 
 chapter(doc, 23, "Screenshots of the Real Application")
 add_body(doc, "The following screenshots were captured from the running application "
@@ -670,10 +677,12 @@ add_table(doc, ["Role", "Email", "Password"], [
 ], col_widths=[2.2, 2.6, 1.7])
 add_body(doc, "B. Docker Compose Startup:", 11, DARK, 2, bold=True)
 add_body(doc, "docker compose up --build", 10, DARK, 0)
-add_body(doc, "Then access http://localhost:8000", 10, DARK, 0)
+add_body(doc, "Then access http://localhost:8080", 10, DARK, 0)
 add_body(doc, "C. Test Command:", 11, DARK, 2, bold=True)
-add_body(doc, "python manage.py test accounts patients doctors appointments camps dashboard reports",
-         10, DARK, 0)
+add_body(doc, "MONGODB_DB_NAME=healthcare_portal_test python3 manage.py test accounts patients "
+              "doctors appointments camps dashboard reports", 10, DARK, 0)
+add_body(doc, "D. Docker Access URL:", 11, DARK, 2, bold=True)
+add_body(doc, "http://localhost:8080", 10, DARK, 0)
 
 doc.save(OUT)
 print("Complete report saved to", OUT)

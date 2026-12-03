@@ -1,4 +1,5 @@
-import os, django
+import os, sys, django
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "healthcare_portal.settings")
 django.setup()
 from pptx import Presentation
@@ -363,7 +364,7 @@ bullets(s, Inches(0.8), Inches(1.8), Inches(11.8), Inches(3.5), [
     "Named volume for MongoDB persistent storage",
     "Internal network between Django and MongoDB",
     "Start with: docker compose up --build",
-    "Access at: http://localhost:8000",
+    "Access at: http://localhost:8080",
 ], size=14, space_after=10)
 rect(s, Inches(0.7), Inches(5.1), Inches(11.9), Inches(1.3), LIGHT)
 text(s, Inches(1.0), Inches(5.25), Inches(11.3), Inches(1.0),

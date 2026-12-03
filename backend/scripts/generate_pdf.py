@@ -4,7 +4,8 @@ Mirrors the DOCX content: cover page, team, registration numbers, placeholders,
 acknowledgement, abstract, TOC, all chapters, tables, screenshots, headers/footers.
 """
 
-import os, django
+import os, sys, django
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import inch, mm
 from reportlab.lib.colors import HexColor, white
@@ -458,7 +459,7 @@ P("The application is containerized with Docker and orchestrated via Docker Comp
   "Dockerfile uses Python 3.13 slim, installs dependencies, and runs as a non-root user. "
   "docker-compose.yml defines two services: Django (backend) and MongoDB, with health checks, "
   "named volume for MongoDB persistence, and an internal network. The application starts with "
-  "`docker compose up --build`.")
+  "`docker compose up --build` and is accessible at http://localhost:8080.")
 
 CHAPTER(22, "Testing and Results")
 P("21 test cases were implemented and all pass:")
@@ -474,8 +475,11 @@ TBL(["Test Area", "Test Cases", "Status"], [
     ("Dashboard Statistics", "Dashboard loads with real statistics", "Pass"),
     ("API Validation", "CSV and PDF report export", "Pass"),
 ], [1.7*inch, 3.3*inch, 1.0*inch])
-P("Test results were captured during execution. No critical defects were found. Known limitation: "
-  "tests use a separate test database (healthcare_portal_test) to avoid polluting seed data.", "caption")
+P("Test results were captured during execution. All 21 test cases passed (100%). Known defects "
+  "identified during final QA—including malformed template block tags, namespaced URL redirects, "
+  "camp detail 500 errors, missing bcrypt dependency, missing frontend volume mount, port binding "
+  "conflicts, conditional Sign Out visibility, patient selection in appointment booking, doctor "
+  "availability messaging, and permission restrictions—were all resolved.", "caption")
 
 CHAPTER(23, "Screenshots of the Real Application")
 P("The following screenshots were captured from the running application (localhost:8000) using a "
@@ -568,7 +572,7 @@ TBL(["Role", "Email", "Password"], [
 story.append(Spacer(1, 6))
 P("B. Docker Compose Startup:")
 P("docker compose up --build", styles["body"])
-P("Then access http://localhost:8000", styles["body"])
+P("Then access http://localhost:8080", styles["body"])
 story.append(Spacer(1, 6))
 P("C. Test Command:")
 P("python manage.py test accounts patients doctors appointments camps dashboard reports", styles["body"])
