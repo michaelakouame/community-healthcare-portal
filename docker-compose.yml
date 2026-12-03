@@ -32,6 +32,7 @@ services:
       - MONGODB_DB_NAME=healthcare_portal
     volumes:
       - ./backend:/app
+      - ./frontend:/frontend
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/')"]
       interval: 30s
